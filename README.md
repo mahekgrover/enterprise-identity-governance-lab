@@ -1,69 +1,37 @@
-# Enterprise Identity Governance & Access Recertification Lab
+# Evidence index — Identity Governance & Access Recertification Lab
 
-## Project overview
+These screenshots document the independent Microsoft Entra ID lab for the fictional organization Northstar Financial Services. The assessment was performed on December 30, 2026; the historical remediation events shown in evidence 17 and 18 occurred on December 29, 2026.
 
-This hands-on portfolio project builds on my Microsoft Entra ID IAM lab for a fictional organization, Northstar Financial Services. It evaluates selected identity governance controls using live directory configuration and audit evidence, supplemented by hypothetical governance scenarios.
+All 19 screenshots are publication copies. Where applicable, permanent opaque boxes conceal account names belonging to the real lab administrator, user principal names and domains, object IDs, role template IDs, session IDs and audit actor/target identifiers. The original screenshot pixels outside those boxes have been preserved. Unredacted source files and raw inventory exports are not included.
 
-**Assessment date:** December 30, 2026
+## Evidence register
 
-## Objectives
+| Ref | Screenshot | What it demonstrates |
+|---|---|---|
+| 01 | [Identity Governance baseline](01_Identity_Governance_Baseline.png) | Governance dashboard and prerequisite licensing warning. |
+| 02 | [Access Reviews access denied](02_Access_Reviews_Access_Denied.png) | Native Access Reviews returned error 401. |
+| 03 | [PIM Quick Start](03_PIM_Quick_Start.png) | Privileged Identity Management interface and available feature descriptions. |
+| 04 | [PIM dashboard data unavailable](04_PIM_Dashboard_Data_Unavailable.png) | PIM operational dashboard did not load; no activation test was completed. |
+| 05 | [User inventory baseline](05_User_Inventory_Baseline.png) | Five directory identities, including the redacted lab administrator. |
+| 06 | [User attributes and account status](06_User_Attributes_and_Account_Status.png) | Fictional employee IDs, job titles, departments and account enabled status. |
+| 07 | [Security group inventory](07_Security_Group_Inventory.png) | Three assigned departmental security groups. |
+| 08 | [Finance group membership](08_Finance_Group_Membership.png) | Daniel Carter is the only direct member. |
+| 09 | [HR group membership](09_HR_Group_Membership.png) | Emma Wilson and Sarah Mitchell are direct members. |
+| 10 | [IT group membership](10_IT_Group_Membership.png) | No direct members. |
+| 11 | [Finance Portal access baseline](11_Finance_Portal_Access_Baseline.png) | Daniel Carter is the only listed user assignment to the simulated application. |
+| 12 | [Global Administrator baseline](12_Global_Administrator_Baseline.png) | One directory-scoped user assignment; lab administrator identity redacted. |
+| 13 | [Password Administrator baseline](13_Password_Administrator_Baseline.png) | No role assignments observed. |
+| 14A | [Global Administrator role description](14A_Global_Administrator_Role_Description.png) | Role scope and representative administrative permissions. |
+| 14B | [Global Administrator permissions](14B_Global_Administrator_Permissions.png) | Additional representative permissions; not an exhaustive permission inventory. |
+| 15 | [Password Administrator role description](15_Password_Administrator_Role_Description.png) | Privileged password-management role description and representative permissions. |
+| 16 | [Terminated user role validation](16_Terminated_User_Role_Validation.png) | Alex Morgan's user-specific directory role view shows no roles assigned. |
+| 17 | [Offboarding remediation audit logs](17_Offboarding_Remediation_Audit_Logs.png) | Historical successful account disablement, refresh-token validity update, role removal and group removal events. |
+| 18 | [Mover remediation audit logs](18_Mover_Remediation_Audit_Logs.png) | Historical successful user update, Finance Portal assignment removal and group membership changes. |
 
-- Reconcile user identities, account status, group membership, application assignments and selected administrative roles.
-- Perform a simulated access recertification campaign using least-privilege and business-need criteria.
-- Identify segregation of duties (SoD) conflicts using a proposed incompatibility matrix.
-- Assess privileged role exposure and design proposed just-in-time access controls.
-- Validate historical mover and leaver remediation using audit logs and current configuration.
-- Document risks, recommended treatments, control owners and evidence references.
+## Scope and interpretation
 
-## Assessment results
+The screenshots substantiate the selected live configuration and historical audit events. The access recertification decisions, segregation of duties scenarios and proposed PIM controls are training exercises recorded in the [assessment workbook](../Project_02_Access_Recertification_Workbook.xlsx); they are not findings of current unauthorized access or native owner approvals.
 
-### Observed lab configuration
+The audit list does not show expanded event details for every group/role name. Current configuration corroborates the historical mover and leaver events, but actual application sign-in and full session termination were not independently tested.
 
-| Metric | Result |
-|---|---:|
-| Directory identities | 5 |
-| Enabled accounts | 4 |
-| Disabled accounts | 1 |
-| Departmental security groups | 3 |
-| Direct group memberships | 3 |
-| Northstar Finance Portal direct assignments | 1 |
-| Global Administrator assignments (selected role) | 1 |
-| Password Administrator assignments (selected role) | 0 |
-
-The current baseline corroborated Emma Wilson's transfer from Finance to HR and Alex Morgan's offboarding. Historical audit events showed successful account and entitlement changes.
-
-### Simulated governance exercises
-
-| Exercise | Result |
-|---|---:|
-| Access recertification cases | 6 |
-| Approve | 2 |
-| Revoke | 3 |
-| Escalate | 1 |
-| Review decisions recorded | 100% |
-| SoD scenarios | 4 |
-| SoD conflicts | 3 |
-| SoD non-conflicting cases | 1 |
-
-These are hypothetical assessment decisions, not production access findings or actual business-owner approvals.
-
-## Risk assessment and recommendations
-
-The assessment workbook distinguishes two observed environment limitations from seven simulated risk entries. Proposed actions include independent access certification, removal of obsolete entitlements, separation of incompatible duties, and eligible time-limited privileged access with MFA, justification and independent approval.
-
-## Deliverables
-
-- [Identity Governance Assessment Report](Project_02_Identity_Governance_Assessment_Report.pdf) — executive summary, review methodology, findings, risks, remediation validation and action plan.
-- [Access Recertification Workbook](Project_02_Access_Recertification_Workbook.xlsx) — eight worksheets covering the baseline, recertification decisions, SoD assessment, privileged access, risk register, remediation, evidence index and dashboard.
-- [Evidence folder](evidence/) — redacted lab screenshots referenced in the workbook.
-
-## Tools and skills
-
-Microsoft Entra ID, Azure portal, Microsoft Excel, identity governance and administration (IGA), access recertification, least privilege, segregation of duties, privileged access management, joiner-mover-leaver controls, technology risk assessment and audit evidence validation.
-
-## Scope and limitations
-
-This is an independent lab with fictional employees and a simulated enterprise application. Native Access Reviews returned an access error and the PIM operational dashboard did not load; the lab showed a governance prerequisite licensing warning. The access review campaign, SoD tests and PIM control recommendations are simulated or proposed rather than implemented native governance controls.
-
-The configuration review was limited to the listed assignments and selected roles. Application sign-in, full session termination, and full tenant-wide privilege inventory were not independently tested. Raw inventory exports and real tenant/account identifiers are excluded from public evidence.
-
+For the overall methodology, results, risk assessment and recommended action plan, see the [assessment report](../Project_02_Identity_Governance_Assessment_Report.pdf).
